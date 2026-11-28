@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>İş Ahlakı Akademisi | Kurumsal ve Akademik Etik Eğitimi</title>
+<meta name="description" content="İş Ahlakı Akademisi: profesörler tarafından hazırlanan 60 saatlik sertifikalı iş ahlakı eğitimi. Şirketler ve üniversiteler için kurumsal lisans.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#111111; --navy-2:#262626; --ink:#141414; --muted:#5f6368;
+    --gold:#f26a1b; --gold-soft:#fff0e5; --bg:#fafafa; --card:#ffffff;
+    --line:#e7e7e7; --ok:#1f8a5b; --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.2;color:var(--navy)}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  .btn{display:inline-block;padding:13px 24px;border-radius:10px;font-weight:600;font-size:15px;cursor:pointer;border:2px solid transparent;transition:.2s}
+  .btn-gold{background:var(--gold);color:#fff}
+  .btn-gold:hover{background:#d4550c}
+  .btn-line{border-color:rgba(255,255,255,.5);color:#fff}
+  .btn-line:hover{background:rgba(255,255,255,.1)}
+  .btn-navy{background:var(--navy);color:#fff}
+  .btn-navy:hover{background:var(--navy-2)}
+  .eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:10px}
+  section{padding:88px 0}
+  .sec-head{max-width:680px;margin-bottom:44px}
+  .sec-head h2{font-size:38px;margin-bottom:12px}
+  .sec-head p{color:var(--muted);font-size:17px}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(10,10,10,.97);backdrop-filter:blur(6px)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{display:flex;align-items:center;gap:12px;color:#fff}
+  .logo-mark{width:40px;height:40px;border-radius:10px;background:var(--gold);display:grid;place-items:center;font-family:Fraunces,serif;font-weight:700;font-size:20px;color:var(--navy)}
+  .logo b{font-family:Fraunces,serif;font-size:20px;font-weight:700;display:block;line-height:1}
+  .logo small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+  .menu{display:flex;gap:28px;list-style:none}
+  .menu a{color:#d6d6d6;font-size:15px;font-weight:500}
+  .menu a:hover{color:#fff}
+  .nav-cta{display:flex;gap:10px}
+  .nav-cta .btn{padding:9px 18px;font-size:14px}
+  .burger{display:none;background:none;border:0;color:#fff;font-size:26px;cursor:pointer}
+
+  /* Hero */
+  .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;padding:96px 0 110px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-120px;top:-120px;width:520px;height:520px;border-radius:50%;border:70px solid rgba(242,106,27,.08)}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;position:relative;z-index:1}
+  .hero h1{color:#fff;font-size:54px;margin-bottom:20px}
+  .hero h1 em{color:var(--gold);font-style:normal}
+  .hero p.lead{font-size:19px;color:#cfcfcf;max-width:560px;margin-bottom:32px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-card{background:#fff;color:var(--ink);border-radius:18px;padding:28px;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+  .hero-card h3{font-size:20px;margin-bottom:4px}
+  .hero-card .sub{color:var(--muted);font-size:14px;margin-bottom:20px}
+  .prog{height:10px;background:#ececec;border-radius:99px;overflow:hidden;margin:8px 0 4px}
+  .prog span{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#ff9a4d);border-radius:99px}
+  .row{display:flex;justify-content:space-between;font-size:14px}
+  .checks{list-style:none;margin-top:18px;display:grid;gap:10px;font-size:14px}
+  .checks li{display:flex;gap:10px;align-items:center}
+  .dot{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;flex-shrink:0}
+  .dot.ok{background:#e3f2ea;color:var(--ok)}
+  .dot.wait{background:var(--gold-soft);color:var(--gold)}
+
+  /* Stats */
+  .stats{margin-top:-50px;position:relative;z-index:2;padding:0}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:var(--radius);box-shadow:0 12px 40px rgba(0,0,0,.08);overflow:hidden}
+  .stat{padding:30px 24px;text-align:center;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:0}
+  .stat b{font-family:Fraunces,serif;font-size:40px;color:var(--navy);display:block}
+  .stat span{color:var(--muted);font-size:14px}
+
+  /* Audience */
+  .aud-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px;transition:.2s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(0,0,0,.08)}
+  .ico{width:52px;height:52px;border-radius:12px;background:var(--gold-soft);display:grid;place-items:center;font-size:24px;margin-bottom:18px}
+  .card h3{font-size:22px;margin-bottom:10px}
+  .card p{color:var(--muted);font-size:15px}
+  .card ul{margin:14px 0 0 18px;color:var(--muted);font-size:14px}
+  .tag{display:inline-block;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--navy);color:#fff;margin-bottom:14px}
+  .tag.soon{background:var(--gold-soft);color:#b5470a}
+
+  /* Program */
+  .program{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .mod-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .mod{display:flex;gap:18px;align-items:flex-start;padding:20px 22px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+  .mod-no{font-family:Fraunces,serif;font-size:26px;color:var(--gold);min-width:40px}
+  .mod h4{font-size:16px;color:var(--navy);margin-bottom:4px}
+  .mod p{font-size:14px;color:var(--muted)}
+  .note{font-size:13px;color:var(--muted);margin-top:18px;font-style:italic}
+
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+  .step{position:relative;padding:28px 22px;background:#fff;border-radius:var(--radius);border:1px solid var(--line)}
+  .step::before{counter-increment:s;content:counter(s);position:absolute;top:-18px;left:22px;width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:600}
+  .step h4{font-family:Fraunces,serif;font-size:18px;color:var(--navy);margin:8px 0}
+  .step p{font-size:14px;color:var(--muted)}
+
+  /* Rules */
+  .rules{background:var(--navy);color:#fff}
+  .rules h2{color:#fff}
+  .rules .sec-head p{color:#bdbdbd}
+  .rule-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .rule{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:26px}
+  .rule .ico{background:rgba(242,106,27,.18)}
+  .rule h4{font-family:Fraunces,serif;font-size:19px;margin-bottom:8px;color:#fff}
+  .rule p{font-size:14px;color:#c2c2c2}
+
+  /* Pass criteria */
+  .pass{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .pass-box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:34px}
+  .pass-row{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px dashed var(--line)}
+  .pass-row:last-child{border-bottom:0}
+  .pass-row span{color:var(--muted)}
+  .pass-row b{font-family:Fraunces,serif;font-size:22px;color:var(--navy)}
+  .cert{background:linear-gradient(135deg,#ffffff,#fff3ea);border:2px solid var(--gold);border-radius:16px;padding:40px 34px;text-align:center;position:relative}
+  .cert::before{content:"";position:absolute;inset:10px;border:1px solid rgba(242,106,27,.4);border-radius:10px;pointer-events:none}
+  .cert small{letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;font-size:12px}
+  .cert h3{font-size:30px;margin:10px 0}
+  .cert .name{font-family:Fraunces,serif;font-size:24px;border-bottom:1px solid var(--gold);display:inline-block;padding:0 30px 4px;margin:14px 0}
+  .cert p{font-size:14px;color:var(--muted)}
+  .seal{width:70px;height:70px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;margin:18px auto 0;font-family:Fraunces,serif;font-weight:700}
+
+  /* Panels (tabs) */
+  .tabs{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+  .tab{padding:10px 20px;border-radius:99px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:500;font-size:14px;font-family:inherit}
+  .tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .panel{display:none;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .panel.active{display:block}
+  .panel-bar{background:#f2f2f2;padding:12px 18px;display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+  .panel-bar i{width:11px;height:11px;border-radius:50%;background:#cfcfcf;display:inline-block}
+  .panel-body{padding:28px;display:grid;grid-template-columns:220px 1fr;gap:28px}
+  .side{display:grid;gap:6px;align-content:start}
+  .side div{padding:10px 14px;border-radius:8px;font-size:14px;color:var(--muted)}
+  .side div.on{background:var(--gold-soft);color:var(--navy);font-weight:600}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+  .kpi{background:var(--bg);border-radius:10px;padding:16px}
+  .kpi span{font-size:12px;color:var(--muted)}
+  .kpi b{display:block;font-family:Fraunces,serif;font-size:26px;color:var(--navy)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:left;color:var(--muted);font-weight:500;padding:10px 8px;border-bottom:1px solid var(--line);font-size:13px}
+  td{padding:12px 8px;border-bottom:1px solid var(--line)}
+  .pill{font-size:12px;padding:3px 10px;border-radius:99px;font-weight:600}
+  .pill.g{background:#e3f2ea;color:var(--ok)}
+  .pill.y{background:var(--gold-soft);color:#b5470a}
+  .pill.r{background:#fbe4e1;color:#a2382b}
+  .mini-bar{height:6px;background:#ececec;border-radius:99px;width:120px;overflow:hidden}
+  .mini-bar span{display:block;height:100%;background:var(--gold)}
+
+  /* License */
+  .lic-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+  .lic{background:#fff;border:1px solid var(--line);border-radius:18px;padding:32px;display:flex;flex-direction:column}
+  .lic.feat{border:2px solid var(--gold);box-shadow:0 18px 40px rgba(242,106,27,.15)}
+  .lic h3{font-size:24px;margin-bottom:6px}
+  .lic .who{color:var(--muted);font-size:14px;margin-bottom:20px}
+  .lic ul{list-style:none;display:grid;gap:10px;font-size:14px;margin-bottom:26px;flex:1}
+  .lic li::before{content:"✓";color:var(--gold);font-weight:700;margin-right:10px}
+  .lic .price{font-family:Fraunces,serif;font-size:20px;color:var(--navy);margin-bottom:16px}
+
+  /* FAQ */
+  .faq{max-width:820px}
+  .q{border-bottom:1px solid var(--line)}
+  .q button{width:100%;text-align:left;background:none;border:0;padding:22px 0;font-size:17px;font-weight:600;color:var(--navy);cursor:pointer;display:flex;justify-content:space-between;font-family:inherit}
+  .q button::after{content:"+";color:var(--gold);font-size:24px;line-height:1}
+  .q.open button::after{content:"–"}
+  .q .a{max-height:0;overflow:hidden;transition:max-height .3s;color:var(--muted);font-size:15px}
+  .q.open .a{max-height:300px;padding-bottom:20px}
+
+  /* Contact */
+  .contact{background:#fff;border-top:1px solid var(--line)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:48px}
+  form{display:grid;gap:14px}
+  .f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  label{font-size:13px;font-weight:600;color:var(--navy);display:block;margin-bottom:6px}
+  input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:15px;background:var(--bg)}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+  .msg{display:none;background:#e3f2ea;color:var(--ok);padding:14px;border-radius:10px;font-size:14px}
+
+  footer{background:#0a0a0a;color:#a3a3a3;padding:56px 0 28px;font-size:14px}
+  .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;margin-bottom:36px}
+  footer h5{color:#fff;font-size:15px;margin-bottom:14px}
+  footer ul{list-style:none;display:grid;gap:8px}
+  footer a:hover{color:#fff}
+  .copy{border-top:1px solid rgba(255,255,255,.08);padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  @media (max-width:960px){
+    .menu,.nav-cta{display:none}
+    .burger{display:block}
+    .menu.show{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:var(--navy);padding:20px 24px;gap:16px}
+    .hero-grid,.pass,.contact-grid{grid-template-columns:1fr}
+    .hero h1{font-size:40px}
+    .stats-grid{grid-template-columns:repeat(2,1fr)}
+    .stat:nth-child(2){border-right:0}
+    .aud-grid,.rule-grid,.lic-grid{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr 1fr;row-gap:36px}
+    .mod-grid{grid-template-columns:1fr}
+    .panel-body{grid-template-columns:1fr}
+    .side{display:none}
+    .kpis{grid-template-columns:1fr 1fr 1fr}
+    .foot{grid-template-columns:1fr 1fr}
+    .sec-head h2{font-size:30px}
+  }
+  @media (max-width:560px){
+    .steps,.f2,.foot{grid-template-columns:1fr}
+    .kpis{grid-template-columns:1fr}
+    .hide-sm{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo">
+      <div class="logo-mark">İA</div>
+      <div><b>İş Ahlakı Akademisi</b><small>Etik · Güven · Sorumluluk</small></div>
+    </a>
+    <ul class="menu" id="menu">
+      <li><a href="#kimler">Kimler İçin</a></li>
+      <li><a href="#program">Eğitim Programı</a></li>
+      <li><a href="#kurallar">Nasıl İşler</a></li>
+      <li><a href="#panel">Paneller</a></li>
+      <li><a href="#lisans">Lisans</a></li>
+      <li><a href="#sss">SSS</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="/login/index.php" class="btn btn-line">Giriş Yap</a>
+      <a href="#iletisim" class="btn btn-gold">Teklif Al</a>
+    </div>
+    <button class="burger" aria-label="Menü" onclick="document.getElementById('menu').classList.toggle('show')">☰</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Sertifikalı Uzaktan Eğitim</div>
+      <h1>Kurumunuzda <em>iş ahlakını</em> ölçülebilir bir yetkinliğe dönüştürün.</h1>
+      <p class="lead">Profesörler tarafından hazırlanan 60 saatlik iş ahlakı programı; şirket çalışanları ve üniversite öğrencileri için tam takipli, ödevli ve sınavlı bir sertifika eğitimi.</p>
+      <div class="hero-actions">
+        <a href="#iletisim" class="btn btn-gold">Kurumsal Teklif Alın</a>
+        <a href="#program" class="btn btn-line">Programı İnceleyin</a>
+      </div>
+    </div>
+    <div class="hero-card" aria-label="Öğrenci ilerleme örneği">
+      <h3>Eğitim İlerlemeniz</h3>
+      <div class="sub">Örnek katılımcı görünümü</div>
+      <div class="row"><span>Videolar</span><b>186 / 300</b></div>
+      <div class="prog"><span style="width:62%"></span></div>
+      <div class="row"><span>Ödevler</span><b>4 / 6</b></div>
+      <div class="prog"><span style="width:66%"></span></div>
+      <ul class="checks">
+        <li><span class="dot ok">✓</span>Modül 1–6 tamamlandı</li>
+        <li><span class="dot ok">✓</span>Ödev 4 notu: 82</li>
+        <li><span class="dot wait">●</span>Ödev 5 teslim tarihi yaklaşıyor</li>
+        <li><span class="dot wait">●</span>Final sınavı: tüm içerik bitince açılır</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat"><b>60</b><span>saat eğitim</span></div>
+      <div class="stat"><b>300</b><span>kısa video ders</span></div>
+      <div class="stat"><b>6</b><span>uygulamalı ödev</span></div>
+      <div class="stat"><b>%100</b><span>izlenme takibi</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- AUDIENCE -->
+<section id="kimler">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Kimler İçin</div>
+      <h2>Her kurum kendi alanında, kendi panelinde</h2>
+      <p>Her kuruma ayrı bir alan açılır. Kurum yöneticisi personelini veya öğrencilerini ekler, ilerlemeyi kendi panelinden izler ve raporlarını alır.</p>
+    </div>
+    <div class="aud-grid">
+      <div class="card">
+        <span class="tag">Öncelikli</span>
+        <div class="ico">🏢</div>
+        <h3>Şirketler</h3>
+        <p>Çalışan sayısı kadar lisans satın alın; ödeme onaylandığında eklediğiniz tüm personelin eğitimi aynı anda başlar.</p>
+        <ul><li>Kuruma özel alt alan adı</li><li>Personel ekleme ve takip</li><li>Başarı / başarısızlık raporları</li></ul>
+      </div>
+      <div class="card">
+        <span class="tag soon">Yakında</span>
+        <div class="ico">🎓</div>
+        <h3>Üniversiteler</h3>
+        <p>Ön lisans, lisans ve lisansüstü öğrencilerin mezuniyet öncesi tamamlayacağı toplu sertifika programı.</p>
+        <ul><li>Bölüm ve program bazlı gruplama</li><li>Toplu öğrenci aktarımı</li><li>Mezuniyet öncesi sertifika</li></ul>
+      </div>
+      <div class="card">
+        <span class="tag soon">Yakında</span>
+        <div class="ico">🏫</div>
+        <h3>Meslek Yüksekokulları</h3>
+        <p>Meslek yüksekokulu öğrencilerine iş hayatına başlamadan önce etik farkındalık ve sertifika.</p>
+        <ul><li>Okul yöneticisi paneli</li><li>Dönemlik kayıt</li><li>Sınıf bazlı raporlama</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAM -->
+<section id="program" class="program">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Eğitim Programı</div>
+      <h2>60 saatlik bütünleşik iş ahlakı müfredatı</h2>
+      <p>Her biri 6 dakikalık 300 video ders, 6 uygulamalı ödev ve final sınavından oluşur.</p>
+    </div>
+    <div class="mod-grid">
+      <div class="mod"><div class="mod-no">01</div><div><h4>Etiğe Giriş ve Temel Kavramlar</h4><p>Ahlak, etik, değer ve norm; iş hayatında etik karar verme.</p></div></div>
+      <div class="mod"><div class="mod-no">02</div><div><h4>Etik Kuramlar ve İş Dünyası</h4><p>Sonuççu, ödev ve erdem etiğinin kurumsal kararlara yansıması.</p></div></div>
+      <div class="mod"><div class="mod-no">03</div><div><h4>Kurumsal Yönetim ve Şeffaflık</h4><p>Hesap verebilirlik, iç denetim ve paydaş ilişkileri.</p></div></div>
+      <div class="mod"><div class="mod-no">04</div><div><h4>Çıkar Çatışması ve Rüşvetle Mücadele</h4><p>Hediye politikaları, yolsuzluk riskleri ve önleme yöntemleri.</p></div></div>
+      <div class="mod"><div class="mod-no">05</div><div><h4>İşyerinde Adalet ve Saygı</h4><p>Ayrımcılık, mobbing, eşit fırsat ve çalışan hakları.</p></div></div>
+      <div class="mod"><div class="mod-no">06</div><div><h4>Bilgi Etiği ve Kişisel Veriler</h4><p>Gizlilik, KVKK, dijital ortamda sorumlu davranış.</p></div></div>
+      <div class="mod"><div class="mod-no">07</div><div><h4>Kurumsal Sosyal Sorumluluk</h4><p>Sürdürülebilirlik, çevre ve topluma karşı sorumluluk.</p></div></div>
+      <div class="mod"><div class="mod-no">08</div><div><h4>Etik Liderlik ve Kurum Kültürü</h4><p>Örnek liderlik, etik iklim ve ihbar (whistleblowing) mekanizmaları.</p></div></div>
+      <div class="mod"><div class="mod-no">09</div><div><h4>Ahilik ve Türk İş Ahlakı Geleneği</h4><p>Tarihsel mirasın günümüz iş hayatına aktarımı.</p></div></div>
+      <div class="mod"><div class="mod-no">10</div><div><h4>Vaka Analizleri ve Uygulama</h4><p>Gerçek vakalar üzerinden etik ikilem çözümleme.</p></div></div>
+    </div>
+    <p class="note">Modül başlıkları örnek olarak yerleştirilmiştir; akademik kurulun nihai müfredatıyla güncellenecektir.</p>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Süreç</div>
+      <h2>Lisanstan sertifikaya dört adım</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><h4>Lisans Alın</h4><p>Personel veya öğrenci sayınıza göre lisansı tek çekimle güvenli sanal POS üzerinden ödeyin.</p></div>
+      <div class="step"><h4>Katılımcıları Ekleyin</h4><p>Kurum panelinizden kişileri tek tek veya toplu olarak ekleyin; eğitim ödemeyle birlikte aktifleşir.</p></div>
+      <div class="step"><h4>Eğitimi Takip Edin</h4><p>Video izleme, ödev ve sınav durumlarını anlık olarak kendi panelinizden görün.</p></div>
+      <div class="step"><h4>Sertifika Alın</h4><p>Başarı kriterlerini karşılayan katılımcılara doğrulanabilir sertifika düzenlenir.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- RULES -->
+<section id="kurallar" class="rules">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Nasıl İşler</div>
+      <h2>Gerçekten izlenen, gerçekten öğrenilen eğitim</h2>
+      <p>Sertifikanın değeri, sürecin güvenilirliğinden gelir. Platform her adımı kayıt altına alır.</p>
+    </div>
+    <div class="rule-grid">
+      <div class="rule"><div class="ico">▶️</div><h4>Tam izleme zorunluluğu</h4><p>300 videonun tamamı izlenir. İleri sarma ve hızlandırma kapalıdır; video tamamlanmadan bir sonrakine geçilemez.</p></div>
+      <div class="rule"><div class="ico">⏱️</div><h4>Zaman penceresi</h4><p>6 dakikalık her video için 9 dakikalık aktif pencere tanınır. Süre aşılırsa video baştan başlar.</p></div>
+      <div class="rule"><div class="ico">❓</div><h4>Video içi sorular</h4><p>Videoda en fazla 2 kısa soru çıkar. Yanlış cevapta video ilgili bölüme geri sarılır.</p></div>
+      <div class="rule"><div class="ico">🪪</div><h4>Kimlik doğrulama</h4><p>Art arda hatalı cevaplarda katılımcıdan tek kullanımlık kod ile kimlik doğrulaması istenir.</p></div>
+      <div class="rule"><div class="ico">📝</div><h4>6 uygulamalı ödev</h4><p>Ödevler her katılımcının kendi ödev alanında toplanır ve öğretim üyelerince değerlendirilir.</p></div>
+      <div class="rule"><div class="ico">🎯</div><h4>Final sınavı</h4><p>Tüm içerik tamamlandığında açılır. Başarısızlık durumunda bir ek sınav hakkı verilir.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PASS + CERT -->
+<section>
+  <div class="wrap pass">
+    <div>
+      <div class="eyebrow">Başarı Kriterleri</div>
+      <h2 style="font-size:38px;margin-bottom:16px">Sertifika için açık ve net kurallar</h2>
+      <p style="color:var(--muted);margin-bottom:24px">Her iki sınav hakkını da kullanıp başarısız olan katılımcının kaydı kapanır ve kurum raporuna işlenir. Katılımcı dilerse daha sonra bireysel olarak yeniden kayıt olabilir.</p>
+      <div class="pass-box">
+        <div class="pass-row"><span>Video tamamlama</span><b>300 / 300</b></div>
+        <div class="pass-row"><span>Ödev ortalaması</span><b>≥ 75</b></div>
+        <div class="pass-row"><span>Final sınavı</span><b>≥ 70</b></div>
+        <div class="pass-row"><span>Ek sınav hakkı</span><b>1</b></div>
+      </div>
+    </div>
+    <div class="cert">
+      <small>Başarı Sertifikası</small>
+      <h3>İş Ahlakı Eğitimi</h3>
+      <p>Bu belge,</p>
+      <div class="name">Ad Soyad</div>
+      <p>60 saatlik İş Ahlakı Eğitim Programını<br>başarıyla tamamladığını gösterir.</p>
+      <div class="seal">İA</div>
+      <p style="margin-top:14px;font-size:12px">Doğrulama kodu: IAA-2026-000000</p>
+    </div>
+  </div>
+</section>
+
+<!-- PANELS -->
+<section id="panel" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Paneller</div>
+      <h2>Her rol için ayrı bir görünüm</h2>
+      <p>Katılımcı, kurum yöneticisi ve platform yöneticisi yalnızca kendisini ilgilendiren bilgileri görür.</p>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-p="p1">Kurum Paneli</button>
+      <button class="tab" data-p="p2">Katılımcı Paneli</button>
+      <button class="tab" data-p="p3">Platform Yönetimi</button>
+    </div>
+
+    <div class="panel active" id="p1">
+      <div class="panel-bar"><i></i><i></i><i></i>&nbsp; xcompany.isahlakiakademisi.org</div>
+      <div class="panel-body">
+        <div class="side"><div class="on">Genel Bakış</div><div>Personel</div><div>Raporlar</div><div>Lisans</div><div>Ayarlar</div></div>
+        <div>
+          <div class="kpis">
+            <div class="kpi"><span>Lisans</span><b>100</b></div>
+            <div class="kpi"><span>Aktif katılımcı</span><b>94</b></div>
+            <div class="kpi"><span>Sertifika alan</span><b>31</b></div>
+          </div>
+          <table>
+            <thead><tr><th>Personel</th><th class="hide-sm">İlerleme</th><th>Ödev</th><th>Durum</th></tr></thead>
+            <tbody>
+              <tr><td>Personel A</td><td class="hide-sm"><div class="mini-bar"><span style="width:100%"></span></div></td><td>6/6</td><td><span class="pill g">Sertifikalı</span></td></tr>
+              <tr><td>Personel B</td><td class="hide-sm"><div class="mini-bar"><span style="width:64%"></span></div></td><td>4/6</td><td><span class="pill y">Devam ediyor</span></td></tr>
+              <tr><td>Personel C</td><td class="hide-sm"><div class="mini-bar"><span style="width:22%"></span></div></td><td>1/6</td><td><span class="pill y">Devam ediyor</span></td></tr>
+              <tr><td>Personel D</td><td class="hide-sm"><div class="mini-bar"><span style="width:100%"></span></div></td><td>6/6</td><td><span class="pill r">Başarısız</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="p2">
+      <div class="panel-bar"><i></i><i></i><i></i>&nbsp; Derslerim</div>
+      <div class="panel-body">
+        <div class="side"><div class="on">Derslerim</div><div>Ödevlerim</div><div>Sınav</div><div>Sertifikam</div><div>Profil</div></div>
+        <div>
+          <div class="kpis">
+            <div class="kpi"><span>İzlenen video</span><b>186</b></div>
+            <div class="kpi"><span>Teslim edilen ödev</span><b>4</b></div>
+            <div class="kpi"><span>Ödev ortalaması</span><b>81</b></div>
+          </div>
+          <table>
+            <thead><tr><th>Modül</th><th>Video</th><th>Durum</th></tr></thead>
+            <tbody>
+              <tr><td>06 · Bilgi Etiği ve Kişisel Veriler</td><td>30/30</td><td><span class="pill g">Tamamlandı</span></td></tr>
+              <tr><td>07 · Kurumsal Sosyal Sorumluluk</td><td>6/30</td><td><span class="pill y">Devam ediyor</span></td></tr>
+              <tr><td>08 · Etik Liderlik ve Kurum Kültürü</td><td>0/30</td><td><span class="pill">Kilitli</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="p3">
+      <div class="panel-bar"><i></i><i></i><i></i>&nbsp; Süper Yönetici</div>
+      <div class="panel-body">
+        <div class="side"><div class="on">Kurumlar</div><div>Lisanslar</div><div>Ödemeler</div><div>İçerik</div><div>Sertifikalar</div></div>
+        <div>
+          <div class="kpis">
+            <div class="kpi"><span>Aktif kurum</span><b>12</b></div>
+            <div class="kpi"><span>Toplam lisans</span><b>1.450</b></div>
+            <div class="kpi"><span>Süresi dolacak</span><b>3</b></div>
+          </div>
+          <table>
+            <thead><tr><th>Kurum</th><th>Lisans</th><th class="hide-sm">Bitiş</th><th>İşlem</th></tr></thead>
+            <tbody>
+              <tr><td>X Company</td><td>100</td><td class="hide-sm">30.06.2027</td><td><span class="pill g">Aktif</span></td></tr>
+              <tr><td>Y Holding</td><td>250</td><td class="hide-sm">15.12.2026</td><td><span class="pill y">Uzat (ücretli / hediye)</span></td></tr>
+              <tr><td>Z Lojistik</td><td>40</td><td class="hide-sm">01.03.2027</td><td><span class="pill g">Aktif</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="note">Panellerdeki veriler tanıtım amaçlı örnektir.</p>
+  </div>
+</section>
+
+<!-- LICENSE -->
+<section id="lisans" style="background:#fff;border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Lisans Seçenekleri</div>
+      <h2>Kurumunuza uygun lisans modeli</h2>
+      <p>Fiyatlandırma katılımcı sayısına ve kurum türüne göre belirlenir. Ödemeler tek çekim olarak sanal POS üzerinden alınır.</p>
+    </div>
+    <div class="lic-grid">
+      <div class="lic">
+        <h3>Bireysel</h3>
+        <div class="who">Kendi adına katılmak veya yeniden denemek isteyenler</div>
+        <ul><li>Tam eğitim erişimi</li><li>6 ödev + final sınavı</li><li>1 ek sınav hakkı</li><li>Kişisel sertifika</li></ul>
+        <div class="price">Fiyat için iletişime geçin</div>
+        <a href="#iletisim" class="btn btn-navy">Bilgi Al</a>
+      </div>
+      <div class="lic feat">
+        <span class="tag" style="align-self:flex-start">En çok tercih edilen</span>
+        <h3>Kurumsal</h3>
+        <div class="who">Şirketler ve kamu kurumları</div>
+        <ul><li>Kuruma özel alt alan adı ve panel</li><li>Personel sayısı kadar lisans</li><li>Ödemeyle anında aktivasyon</li><li>Ayrıntılı ilerleme ve başarı raporları</li><li>Süre uzatma seçeneği</li></ul>
+        <div class="price">Kişi başı teklif</div>
+        <a href="#iletisim" class="btn btn-gold">Teklif Al</a>
+      </div>
+      <div class="lic">
+        <h3>Akademik</h3>
+        <div class="who">Üniversiteler ve meslek yüksekokulları</div>
+        <ul><li>Toplu öğrenci kaydı</li><li>Program ve bölüm bazlı raporlar</li><li>Mezuniyet öncesi sertifika</li><li>Kurumsal indirim</li></ul>
+        <div class="price">Yakında</div>
+        <a href="#iletisim" class="btn btn-navy">Ön Kayıt</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="sss">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Sık Sorulan Sorular</div>
+      <h2>Merak edilenler</h2>
+    </div>
+    <div class="faq">
+      <div class="q"><button>Eğitim ne zaman başlar?</button><div class="a">Kurum yöneticisi katılımcıları panele ekledikten sonra lisans ödemesi onaylandığı anda tüm katılımcıların eğitimi aynı anda aktifleşir ve lisans bitiş tarihine kadar açık kalır.</div></div>
+      <div class="q"><button>Videoları hızlandırabilir veya ileri sarabilir miyim?</button><div class="a">Hayır. Sertifikanın güvenilirliği için videolar normal hızda ve kesintisiz izlenmelidir. 6 dakikalık her video için 9 dakikalık bir pencere tanınır; süre aşılırsa video baştan başlar.</div></div>
+      <div class="q"><button>Videodaki soruya yanlış cevap verirsem ne olur?</button><div class="a">Video ilgili bölüme geri sarılır. Art arda yapılan hatalardan sonra kimlik doğrulaması istenir; doğrulama tamamlandığında video kaldığı yerden devam eder.</div></div>
+      <div class="q"><button>Final sınavında başarısız olursam?</button><div class="a">Bir ek sınav hakkınız vardır. İki hakkı da kullanıp başarısız olan katılımcının kaydı kapanır; dilerse daha sonra bireysel lisansla yeniden kayıt olabilir.</div></div>
+      <div class="q"><button>Lisans süresi uzatılabilir mi?</button><div class="a">Evet. Lisans bitiş tarihinden sonra erişim süresi ücretli olarak veya platform yönetiminin takdiriyle uzatılabilir.</div></div>
+      <div class="q"><button>Ödeme nasıl yapılır?</button><div class="a">Ödemeler güvenli sanal POS altyapısıyla, taksitsiz tek çekim olarak alınır. Kurumsal faturalandırma için iletişim formunu kullanabilirsiniz.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="iletisim" class="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <div class="eyebrow">İletişim</div>
+      <h2 style="font-size:38px;margin-bottom:16px">Kurumunuz için teklif alın</h2>
+      <p style="color:var(--muted);margin-bottom:28px">Katılımcı sayınızı ve kurum türünüzü paylaşın, size özel lisans teklifini iletelim.</p>
+      <p style="margin-bottom:8px"><b>E-posta:</b> info@isahlakiakademisi.org</p>
+      <p style="margin-bottom:8px"><b>Telefon:</b> +90 (212) 000 00 00</p>
+      <p><b>Adres:</b> İstanbul, Türkiye</p>
+    </div>
+    <form id="form">
+      <div class="f2">
+        <div><label for="ad">Ad Soyad</label><input id="ad" required></div>
+        <div><label for="kurum">Kurum</label><input id="kurum" required></div>
+      </div>
+      <div class="f2">
+        <div><label for="mail">E-posta</label><input id="mail" type="email" required></div>
+        <div><label for="tur">Kurum türü</label>
+          <select id="tur"><option>Şirket</option><option>Üniversite</option><option>Meslek Yüksekokulu</option><option>Bireysel</option></select></div>
+      </div>
+      <div><label for="sayi">Tahmini katılımcı sayısı</label><input id="sayi" type="number" min="1" placeholder="Örn. 100"></div>
+      <div><label for="not">Mesajınız</label><textarea id="not" rows="4"></textarea></div>
+      <button class="btn btn-gold" type="submit">Teklif İste</button>
+      <div class="msg" id="msg">Teşekkürler! Talebiniz alındı, en kısa sürede dönüş yapacağız.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="logo" style="margin-bottom:14px"><div class="logo-mark">İA</div><div><b>İş Ahlakı Akademisi</b></div></div>
+        <p>Kurumlar ve üniversiteler için sertifikalı iş ahlakı eğitimi. Gelirler vakfın iktisadi işletmesi aracılığıyla eğitim faaliyetlerine aktarılır.</p>
+      </div>
+      <div><h5>Program</h5><ul><li><a href="#program">Müfredat</a></li><li><a href="#kurallar">Eğitim Kuralları</a></li><li><a href="#sss">SSS</a></li></ul></div>
+      <div><h5>Kurumsal</h5><ul><li><a href="#lisans">Lisanslar</a></li><li><a href="#panel">Paneller</a></li><li><a href="#iletisim">Teklif Al</a></li></ul></div>
+      <div><h5>Hesap</h5><ul><li><a href="/login/index.php">Giriş Yap</a></li><li><a href="/login/forgot_password.php">Şifremi Unuttum</a></li><li><a href="#">Sertifika Doğrula</a></li></ul></div>
+    </div>
+    <div class="copy">
+      <span>© 2026 İş Ahlakı Akademisi. Tüm hakları saklıdır.</span>
+      <span><a href="#">KVKK Aydınlatma Metni</a> · <a href="#">Mesafeli Satış Sözleşmesi</a> · <a href="#">Gizlilik</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById(t.dataset.p).classList.add('active');
+  }));
+  document.querySelectorAll('.q button').forEach(b=>b.addEventListener('click',()=>b.parentElement.classList.toggle('open')));
+  document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('menu').classList.remove('show')));
+  document.getElementById('form').addEventListener('submit',e=>{
+    e.preventDefault();
+    document.getElementById('msg').style.display='block';
+    e.target.reset();
+  });
+</script>
+</body>
+</html>
